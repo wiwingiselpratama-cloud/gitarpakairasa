@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="🎸 Catatan Gitar Si Otodidak: Belajar Lewat Rasa">
+    <meta property="og:description" content="Bukan teori rumit. Ini catatan pengalaman saya memahami logika chord pakai perasaan. Khusus buat kamu yang belajar sendiri.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    
+    <title>Catatan Gitar Si Otodidak: Belajar Lewat Rasa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"Fira Code"', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#10b981',
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #f8fafc, #f1f5f9);
+        }
+        .chord-diagram { line-height: 1.2; white-space: pre; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        pre::-webkit-scrollbar-track { background: #334155; border-radius: 4px; }
+        pre::-webkit-scrollbar-thumb { background: #64748b; border-radius: 4px; }
+        
+        /* Animasi Transisi Halaman */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2 cursor-pointer group" onclick="showPage('home')">
+                    <div class="bg-primary/10 p-2 rounded-lg group-hover:bg-primary/20 transition">
+                        <i class="fas fa-guitar text-primary text-xl md:text-2xl"></i>
+                    </div>
+                    <span class="font-bold text-sm md:text-lg tracking-tight text-dark leading-tight">
+                        Catatan Gitar <br class="md:hidden"><span class="text-primary">Si Otodidak</span>
+                    </span>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden xl:flex space-x-1 text-sm font-semibold text-slate-600">
+                    <button onclick="showPage('home')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Home</button>
+                    <button onclick="showPage('about')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Tentang</button>
+                    <button onclick="showPage('toc')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Daftar Isi</button>
+                    <div class="w-px h-6 bg-slate-200 my-auto mx-2"></div>
+                    <button onclick="showPage('intro')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Dasar</button>
+                    <button onclick="showPage('foundation')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Mayor/Minor</button>
+                    <button onclick="showPage('variations')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Sus</button>
+                    <button onclick="showPage('drama')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Dim/Aug</button>
+                    <button onclick="showPage('luxury')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Chord 7</button>
+                    <button onclick="showPage('summary')" class="hover:text-primary hover:bg-slate-50 px-3 py-2 rounded-md transition">Rangkuman</button>
+                    <button onclick="showPage('family')" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-indigo-600 transition shadow-md shadow-primary/20 text-xs ml-2">Bonus: Family</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="xl:hidden">
+                    <button onclick="showPage('toc')" class="flex items-center text-slate-600 hover:text-primary font-bold bg-slate-100 px-4 py-2 rounded-full text-sm transition">
+                        <span class="mr-2">Menu Materi</span> <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- ================= HALAMAN HOME ================= -->
+        <section id="home" class="page-section active">
+            <div class="text-center py-20 md:py-32 relative overflow-hidden bg-slate-900 rounded-[2.5rem] text-white shadow-2xl mb-12 flex flex-col justify-center items-center min-h-[500px]">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-20">
+                    <div class="absolute -top-24 -left-24 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 right-0 w-96 h-96 bg-secondary rounded-full blur-3xl"></div>
+                </div>
+                <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                    <i class="fas fa-music absolute top-10 left-10 text-8xl transform -rotate-12 animate-pulse"></i>
+                    <i class="fas fa-bolt absolute bottom-10 right-10 text-9xl transform rotate-12"></i>
+                </div>
+                
+                <div class="relative z-10 px-4 max-w-4xl mx-auto">
+                    <span class="bg-white/10 text-indigo-100 font-semibold px-5 py-2 rounded-full text-xs md:text-sm mb-8 inline-block backdrop-blur-sm border border-white/10 uppercase tracking-wider">Sharing Pengalaman Belajar</span>
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight tracking-tight drop-shadow-sm">
+                        Dari Otodidak, <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Untuk Teman Yang Baru Memulai.</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                        Saya pernah bingung menghafal puluhan chord tanpa arah. Ini adalah catatan "Aha moments" saya, cara memahami gitar lewat logika dan perasaan, biar kamu gak tersesat kayak saya dulu.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
+                        <button onclick="showPage('about')" class="w-full sm:w-auto inline-flex items-center justify-center bg-primary hover:bg-indigo-500 text-white font-bold py-4 px-8 rounded-full transition duration-300 shadow-lg shadow-primary/30 transform hover:-translate-y-1">
+                            Tentang Catatan Ini <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                        <button onclick="showPage('toc')" class="w-full sm:w-auto inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white font-semibold py-4 px-8 rounded-full transition duration-300 backdrop-blur-sm border border-white/20 hover:border-white/40">
+                            Langsung Belajar <i class="fas fa-book-open ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN TENTANG (DISCLAIMER) ================= -->
+        <section id="about" class="page-section">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="mb-8 flex items-center">
+                    <button onclick="showPage('home')" class="w-10 h-10 rounded-full bg-white text-slate-600 shadow hover:text-primary hover:shadow-md transition flex items-center justify-center mr-4"><i class="fas fa-arrow-left"></i></button>
+                    <h2 class="text-2xl md:text-3xl font-bold text-dark">Tentang Catatan Ini</h2>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-3xl p-8 md:p-12 shadow-xl mb-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-100 rounded-bl-full opacity-50 -mr-10 -mt-10"></div>
+                    
+                    <div class="flex items-center mb-8">
+                        <div class="bg-indigo-50 p-4 rounded-2xl shadow-sm mr-5 text-primary">
+                            <i class="fas fa-user-edit text-3xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-dark">Disclaimer Penulis</h2>
+                            <p class="text-sm text-slate-500 font-medium">Harap dibaca sebelum mulai</p>
+                        </div>
+                    </div>
+                    
+                    <div class="prose prose-lg text-slate-600 leading-relaxed mb-10">
+                        <p class="italic mb-6 pl-4 border-l-4 border-primary">
+                            "Teman-teman, catatan ini murni berdasarkan pengalaman saya belajar gitar secara otodidak. Tujuan catatan ini sederhana: <b>Agar kita bisa membedakan macam-macam chord dengan akurat pakai 'Rasa'</b> dan tahu <b>'Fungsinya buat apa'</b>. Jadi, kita nggak cuma hafal bentuk jari, tapi tahu kapan dan kenapa chord itu dipakai dalam sebuah lagu.
+                        </p>
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-100 flex items-start text-sm md:text-base">
+                            <i class="fas fa-exclamation-circle text-amber-500 mt-1 mr-3 text-lg"></i> 
+                            <span><b>Catatan Kecil:</b> Karena ini ditulis berdasarkan pengalaman pribadi, mungkin akan ada istilah atau analogi yang <b>berbeda dengan teori musik umum/akademis</b>. Tujuannya bukan untuk jadi buku teks kuliah, tapi untuk mempermudah teman-teman yang belajar sendiri.</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 md:p-8 rounded-2xl border border-slate-100">
+                        <h3 class="text-xl font-bold text-dark mb-6 flex items-center"><i class="fas fa-history text-indigo-500 mr-3"></i> Masalah Saya Dulu:</h3>
+                        <p class="text-slate-600 mb-4 font-medium">Saya sering banget frustrasi mikirin hal ini:</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start bg-white p-4 rounded-xl shadow-sm">
+                                <i class="fas fa-question-circle text-primary mt-1 mr-3 flex-shrink-0 text-xl"></i>
+                                <span class="text-slate-700">"Kenapa Chord C bentuknya beda-beda? Ada yang di ujung, ada yang palang di tengah... Apa ada polanya?"</span>
+                            </li>
+                            <li class="flex items-start bg-white p-4 rounded-xl shadow-sm">
+                                <i class="fas fa-question-circle text-primary mt-1 mr-3 flex-shrink-0 text-xl"></i>
+                                <span class="text-slate-700">"Lalu ada banyak banget jenis chord: Mayor, Minor, Dim, Aug, 7... <b>Gimana cara pegangnya?</b> Sebenernya kapan dipakainya? Lalu buat apa fungsinya di lagu?"</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-10 border-t border-slate-100 pt-8 text-center">
+                        <p class="text-slate-800 font-bold text-lg mb-8">
+                            Jawabannya ada di 'Rasa' dan 'Pola'. <br class="hidden md:inline">Musik itu Matematika yang punya Perasaan. Mari kita bedah bareng-bareng.
+                        </p>
+                        <button onclick="showPage('toc')" class="inline-flex items-center bg-primary hover:bg-indigo-600 text-white font-bold py-4 px-10 rounded-full transition shadow-lg shadow-primary/30 transform hover:-translate-y-1">
+                            Mulai Baca Catatan <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN DAFTAR ISI (TOC) ================= -->
+        <section id="toc" class="page-section">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center mb-10">
+                    <button onclick="showPage('home')" class="w-10 h-10 rounded-full bg-white text-slate-400 shadow hover:text-dark hover:shadow-md transition flex items-center justify-center mr-4"><i class="fas fa-arrow-left"></i></button>
+                    <h2 class="text-3xl font-bold text-slate-800">Daftar Catatan</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div onclick="showPage('intro')" class="group cursor-pointer bg-white rounded-3xl p-8 border border-slate-100 shadow-lg shadow-slate-100/50 hover:shadow-xl hover:shadow-indigo-100/50 hover:-translate-y-2 transition duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-secondary/10"></div>
+                        <div class="w-14 h-14 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-secondary group-hover:text-white transition shadow-sm"><i class="fas fa-book-open"></i></div>
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-secondary transition">1. Kenalan Sama Nada</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Kamus istilah, peta fretboard (Do-Re-Mi), dan kenapa kita pakai Angka.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div onclick="showPage('foundation')" class="group cursor-pointer bg-white rounded-3xl p-8 border border-slate-100 shadow-lg shadow-slate-100/50 hover:shadow-xl hover:shadow-amber-100/50 hover:-translate-y-2 transition duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-amber-50 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-amber-100"></div>
+                        <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-white transition shadow-sm"><i class="fas fa-sun"></i></div>
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-amber-600 transition">2. Mayor & Minor</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Dua rasa paling dasar: Senang vs Sedih. Pondasi utama 90% lagu.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div onclick="showPage('variations')" class="group cursor-pointer bg-white rounded-3xl p-8 border border-slate-100 shadow-lg shadow-slate-100/50 hover:shadow-xl hover:shadow-sky-100/50 hover:-translate-y-2 transition duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-sky-50 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-sky-100"></div>
+                        <div class="w-14 h-14 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-sky-500 group-hover:text-white transition shadow-sm"><i class="fas fa-wind"></i></div>
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-sky-600 transition">3. Suspended (Sus)</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Cara bikin chord biar gak ngebosenin dan kedengeran "ngambang".</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div onclick="showPage('drama')" class="group cursor-pointer bg-white rounded-3xl p-8 border border-slate-100 shadow-lg shadow-slate-100/50 hover:shadow-xl hover:shadow-red-100/50 hover:-translate-y-2 transition duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-red-50 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-red-100"></div>
+                        <div class="w-14 h-14 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-red-500 group-hover:text-white transition shadow-sm"><i class="fas fa-theater-masks"></i></div>
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-red-600 transition">4. Dim & Aug</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Chord "bumbu pedas". Bikin kaget, horor, atau tegang.</p>
+                    </div>
+                    <!-- Card 5 -->
+                    <div onclick="showPage('luxury')" class="group cursor-pointer bg-white rounded-3xl p-8 border border-slate-100 shadow-lg shadow-slate-100/50 hover:shadow-xl hover:shadow-purple-100/50 hover:-translate-y-2 transition duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-purple-50 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-purple-100"></div>
+                        <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-500 group-hover:text-white transition shadow-sm"><i class="fas fa-gem"></i></div>
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-purple-600 transition">5. Chord 7</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Rahasia biar main gitar kedengeran mahal dan jago (Jazz/Blues).</p>
+                    </div>
+                    <!-- Card 6 -->
+                    <div onclick="showPage('summary')" class="group cursor-pointer bg-slate-800 rounded-3xl p-8 border border-slate-700 shadow-lg hover:shadow-xl hover:shadow-slate-700/50 hover:-translate-y-2 transition duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-bl-full -mr-4 -mt-4 transition group-hover:bg-white/10"></div>
+                        <div class="w-14 h-14 bg-slate-700 text-white rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary transition shadow-sm border border-slate-600"><i class="fas fa-list-check"></i></div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition">6. Rangkuman (Cheat Sheet)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Contekan lengkap rumus untuk semua chord dalam satu tabel.</p>
+                    </div>
+                    <!-- Card 7 (Bonus) -->
+                    <div onclick="showPage('family')" class="group cursor-pointer bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl p-8 border border-indigo-400 shadow-lg hover:shadow-xl hover:shadow-indigo-500/30 hover:-translate-y-2 transition duration-300 relative overflow-hidden md:col-span-2 lg:col-span-3 text-white">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                        <div class="flex items-center justify-center md:justify-start space-x-6 relative z-10">
+                            <div class="w-16 h-16 bg-white/20 text-white rounded-2xl flex items-center justify-center text-3xl backdrop-blur-sm"><i class="fas fa-users"></i></div>
+                            <div class="text-left">
+                                <span class="bg-white/20 text-indigo-100 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider mb-2 inline-block">Bonus Materi</span>
+                                <h3 class="text-2xl font-bold text-white mb-1">Family Chord (Keluarga)</h3>
+                                <p class="text-indigo-100 text-sm opacity-90">Peta "Teman Nongkrong" chord agar kamu gak nyasar saat pindah kunci.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= HALAMAN 1: DASAR & RUMUS ================= -->
+        <section id="intro" class="page-section">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-8">
+                    <span class="bg-secondary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4 text-xl shadow-lg shadow-secondary/30">1</span>
+                    <h2 class="text-3xl font-bold text-dark">Melodi Dasar & Logika Angka</h2>
+                </div>
+
+                <!-- KAMUS KECIL -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden mb-10">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-secondary"></div>
+                    <h3 class="text-lg font-bold text-dark mb-4 flex items-center"><i class="fas fa-book mr-3 text-secondary"></i> Kamus Istilah Penting</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Biar kita satu frekuensi, kita sepakati dulu istilah-istilah yang bakal sering muncul di catatan ini ya:</p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start p-3 bg-slate-50 rounded-xl"><i class="fas fa-check-circle text-secondary mt-1 mr-3"></i> <span><b>Nada (Note):</b> Satuan bunyi terkecil/tunggal. Contoh: Bunyi "Ting" satu kali (Misal: C, D, E).</span></li>
+                        <li class="flex items-start p-3 bg-slate-50 rounded-xl"><i class="fas fa-check-circle text-secondary mt-1 mr-3"></i> <span><b>Chord (Kunci):</b> Kumpulan 3 nada atau lebih yang dibunyikan bersamaan ("Jreng"). Contoh: C Mayor, G7.</span></li>
+                        <li class="flex items-start p-3 bg-slate-50 rounded-xl"><i class="fas fa-check-circle text-secondary mt-1 mr-3"></i> <span><b>Angka (Interval):</b> Rumus jarak antar nada dalam satu keluarga tangga nada (1, 2, 3... sd 7).</span></li>
+                        <li class="flex items-start p-3 bg-slate-50 rounded-xl"><i class="fas fa-check-circle text-secondary mt-1 mr-3"></i> <span><b>Romawi (I, ii, III...):</b> Kode urutan Chord dalam satu keluarga. <br>Huruf Besar (I, IV, V) = <b>Mayor</b>. Huruf Kecil (ii, iii, vi) = <b>Minor</b>.</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 md:p-10 rounded-3xl shadow-lg border border-slate-100 mb-8">
+                    <h3 class="text-xl font-bold mb-6 flex items-center text-dark"><i class="fas fa-ruler-horizontal text-secondary mr-3 text-2xl"></i> Peta Nada (Tablatur)</h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Sebelum jari kita keseleo bikin chord, yuk kenalan dulu sama bahan bakunya. 
+                        Di bawah ini saya kasih contoh peta nada (Do sampai Si) di tiga nada dasar berbeda. 
+                        Tujuannya biar kamu tahu kalau <b>Rumus ini Universal</b> (berlaku di semua kunci).
+                    </p>
+
+                    <!-- TAB EXPLANATION BOX -->
+                    <div class="bg-slate-800 p-6 rounded-2xl text-white text-sm mb-10 border border-slate-600 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10"><i class="fas fa-hand-holding-medical text-6xl"></i></div>
+                        <h4 class="font-bold text-secondary mb-4 text-base flex items-center"><i class="fas fa-info-circle mr-2"></i>Panduan Membaca & Memegang:</h4>
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-start"><i class="fas fa-dot-circle text-[8px] mt-1.5 mr-2 opacity-50"></i> <span><b>Garis Mendatar (Senar):</b> Bayangkan gitar ditaruh di pangkuan menghadap ke atas. Garis paling <b>bawah</b> adalah senar paling tebal (Senar 6), garis paling <b>atas</b> adalah senar paling tipis (Senar 1).</span></li>
+                            <li class="flex items-start"><i class="fas fa-dot-circle text-[8px] mt-1.5 mr-2 opacity-50"></i> <span><b>Angka (Fret):</b> Menunjukkan di <b>kolom besi ke berapa</b> senar harus ditekan. Contoh: Angka "3" berarti tekan senar itu di kolom ke-3.</span></li>
+                            <li class="flex items-start"><i class="fas fa-dot-circle text-[8px] mt-1.5 mr-2 opacity-50"></i> <span><b>Angka 0 (Open String):</b> Senar dibunyikan "plong" (dipetik saja) tanpa ditekan tangan kiri.</span></li>
+                            <li class="bg-slate-700/50 p-3 rounded-lg border border-slate-600 mt-2">
+                                <span class="font-bold text-white block mb-1">Cara Pegang (PENTING!):</span>
+                                <ul class="list-disc pl-4 space-y-1 text-slate-400">
+                                    <li>Gunakan <b>ujung jari</b> (bukan tapak jari yang datar).</li>
+                                    <li>Jari harus <b>melengkung</b> seperti mencakar, supaya tidak menyenggol senar lain.</li>
+                                    <li>Tekan senar tepat di <b>belakang garis besi fret</b> (jangan pas di atas besinya) agar suara jernih.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- TAB C -->
+                    <div class="mb-10">
+                        <span class="bg-indigo-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide shadow-sm">Contoh 1: Nada Dasar C (Do=C)</span>
+                        <div class="overflow-x-auto bg-slate-900 p-6 rounded-2xl border border-slate-700 mt-3 text-white shadow-inner">
+<pre class="font-mono text-sm md:text-base text-slate-300 leading-relaxed min-w-[600px]">
+Snr 6 |---------------------------------------------|
+Snr 5 |-----3---------------------------------------| C (1/Do)
+Snr 4 |-----------0-----2-----3---------------------| D(2), E(3), F(4)
+Snr 3 |-----------------------------0-----2---------| G(5), A(6)
+Snr 2 |-----------------------------------------0---| B (7/Si)
+Snr 1 |---------------------------------------------|
+Urutan:     1     2     3     4     5     6     7
+</pre>
+                        </div>
+                    </div>
+
+                    <!-- TAB G -->
+                    <div class="mb-10">
+                        <span class="bg-indigo-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide shadow-sm">Contoh 2: Nada Dasar G (Do=G)</span>
+                        <div class="overflow-x-auto bg-slate-900 p-6 rounded-2xl border border-slate-700 mt-3 text-white shadow-inner">
+<pre class="font-mono text-sm md:text-base text-slate-300 leading-relaxed min-w-[600px]">
+Snr 6 |-----3---------------------------------------| G (1/Do)
+Snr 5 |-----------0-----2-----3---------------------| A(2), B(3), C(4)
+Snr 4 |-----------------------------0-----2-----4---| D(5), E(6), F#(7)
+Snr 3 |---------------------------------------------| 
+Urutan:     1     2     3     4     5     6     7
+</pre>
+                        </div>
+                    </div>
+
+                    <!-- TAB D (CORRECTED) -->
+                    <div class="mb-8">
+                        <span class="bg-indigo-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide shadow-sm">Contoh 3: Nada Dasar D (Do=D)</span>
+                        <div class="overflow-x-auto bg-slate-900 p-6 rounded-2xl border border-slate-700 mt-3 text-white shadow-inner">
+<pre class="font-mono text-sm md:text-base text-slate-300 leading-relaxed min-w-[600px]">
+Snr 4 |-----0-----2-----4---------------------------| D(1), E(2), F#(3)
+Snr 3 |-----------------------0-----2---------------| G(4), A(5)
+Snr 2 |-----------------------------------0-----2---| B(6), C#(7)
+Snr 1 |---------------------------------------------| 
+Urutan:     1     2     3     4     5     6     7
+</pre>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-5 rounded-r-xl mt-8">
+                        <p class="text-sm text-slate-800 font-bold mb-1"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i> Catatan Penting:</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Ketiga contoh di atas cuma buat buktiin kalau pola 1-7 itu ada di semua nada dasar. 
+                            Tapi, biar kepala kita gak pusing bolak-balik mikir nada kres/mol, <b>di bab-bab selanjutnya (Mayor, Minor, Sus, dll) saya akan SELALU pakai contoh dari KELUARGA C (C Family)</b>.
+                            Kenapa? Karena C paling gampang dimengerti dan gak ada nada hitamnya.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white border-l-4 border-primary p-8 rounded-3xl shadow-lg mb-8">
+                    <h3 class="text-lg font-bold text-dark mb-4">Rahasia "Angka Ajaib" 1-7 (Fokus di C)</h3>
+                    <p class="text-slate-600 mb-6">
+                        Kita balik lagi fokus ke C biar gampang ya. Anggap ini nomor punggung pemain bola:
+                    </p>
+                    <div class="grid grid-cols-7 gap-2 md:gap-4 text-center">
+                        <div class="bg-slate-50 p-3 rounded-xl shadow-sm border border-slate-100 hover:border-primary transition"><div class="text-[10px] md:text-xs text-slate-500 uppercase font-bold">Do (C)</div><div class="font-bold text-xl md:text-2xl text-primary">1</div></div>
+                        <div class="bg-slate-50 p-3 rounded-xl shadow-sm border border-slate-100 hover:border-slate-300 transition"><div class="text-[10px] md:text-xs text-slate-500 uppercase font-bold">Re (D)</div><div class="font-bold text-xl md:text-2xl">2</div></div>
+                        <div class="bg-slate-50 p-3 rounded-xl shadow-sm border border-slate-100 hover:border-secondary transition"><div class="text-[10px] md:text-xs text-slate-500 uppercase font-bold">Mi (E)</div><div class="font-bold text-xl md:text-2xl text-secondary">3</div></div>
+                        <div class="bg-slate-50 p-3 rounded-xl shadow-sm border border-slate-100 hover:border-slate-300 transition"><div class="text-[10px] md:text-xs text-slate-500 uppercase font-bold">Fa (F)</div><div class="font-bold text-xl md:text-2xl">4</div></div>
+                        <div class="bg-slate-50 p-3 rounded-xl shadow-sm border border-slate-100 hover:border-primary transition"><div class="text-[10px] md:text-xs text-slate-500 uppercase font-bold">Sol (G)</div><div class="font-bold text-xl md:text-2xl text-primary">5</div></div>
+                        <div class="bg-slate-50 p-3 rounded-xl shadow-sm border border-slate-100 hover:border-slate-300 transition"><div class="text-[10px] md:text-xs text-slate-500 uppercase font-bold">La (A)</div><div class="font-bold text-xl md:text-2xl">6</div></div>
+                        <div class="bg-slate-50 p-3 rounded-xl shadow-sm border border-slate-100 hover:border-slate-300 transition"><div class="text-[10px] md:text-xs text-slate-500 uppercase font-bold">Si (B)</div><div class="font-bold text-xl md:text-2xl">7</div></div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-12">
+                    <button onclick="showPage('toc')" class="text-slate-500 hover:text-dark font-medium flex items-center transition hover:underline"><i class="fas fa-arrow-left mr-2"></i> Kembali ke Daftar</button>
+                    <button onclick="showPage('foundation')" class="bg-primary hover:bg-indigo-600 text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-1">Lanjut: Mayor & Minor <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= HALAMAN 2: MAJOR & MINOR ================= -->
+        <section id="foundation" class="page-section">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-10">
+                    <span class="bg-amber-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold mr-4 text-xl shadow-lg shadow-amber-500/30">2</span>
+                    <h2 class="text-3xl font-bold text-dark">Pondasi: Major & Minor</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <!-- Major -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-amber-50 rounded-bl-full -mr-4 -mt-4"></div>
+                        <div class="flex justify-between items-center mb-4 relative z-10">
+                            <h3 class="text-2xl font-bold text-dark group-hover:text-amber-600 transition">Mayor</h3>
+                            <span class="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full border border-amber-200">1 - 3 - 5</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                            Ibarat "Nasi Putih", ini makanan pokok. Rasanya bahagia, stabil, dan tegas. Gak ada nada yang dianeh-anehin.
+                        </p>
+                        <div class="bg-slate-900 p-5 rounded-2xl mb-6 shadow-inner text-center">
+<pre class="chord-diagram font-mono text-secondary text-sm overflow-x-auto inline-block text-left">
+   C Mayor
+   x  3  2  0  1  0
+   +--+--+--+--+--+
+   |  |  |  |  1  |
+   +--+--+--+--+--+
+   |  |  2  |  |  |
+   +--+--+--+--+--+
+   |  3  |  |  |  |
+   +--+--+--+--+--+
+</pre>
+                        </div>
+                        
+                        <!-- Catatan Rasa -->
+                        <div class="bg-amber-50/50 border-l-4 border-amber-400 p-4 rounded-r-xl mb-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-comment-dots text-amber-400 mt-1 mr-3 text-lg"></i>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1 tracking-wider">Catatan Rasa Saya:</p>
+                                    <p class="text-sm text-slate-700 italic">"Buat saya, chord ini rasanya kayak 'Pulang ke Rumah'. Lega, aman, dan gak ada drama. Tempat kita istirahat."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-amber-100 shadow-sm">
+                            <p class="text-xs font-bold text-amber-600 mb-1"><i class="fas fa-route mr-1"></i> Fungsi Real:</p>
+                            <p class="text-xs text-slate-600">Rumah / Tempat Pulang. Biasanya lagu dimulai dan diakhiri di sini biar terasa "selesai".</p>
+                        </div>
+                    </div>
+
+                    <!-- Minor -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-bl-full -mr-4 -mt-4"></div>
+                        <div class="flex justify-between items-center mb-4 relative z-10">
+                            <h3 class="text-2xl font-bold text-dark group-hover:text-blue-600 transition">Minor</h3>
+                            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full border border-blue-200">1 - ♭3 - 5</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                            Rasanya sedih, galau, atau gelap. Bedanya cuma satu: Nada ke-3 diturunkan setengah (jadi ♭3). Itu kuncinya!
+                        </p>
+                        <div class="bg-slate-900 p-5 rounded-2xl mb-6 shadow-inner text-center">
+<pre class="chord-diagram font-mono text-secondary text-sm overflow-x-auto inline-block text-left">
+   C Minor (Barre)
+   x  1  3  4  2  1
+   +--+--+--+--+--+
+   |  1  |  |  |  1
+   +--+--+--+--+--+
+   |  |  |  |  2  |
+   +--+--+--+--+--+
+   |  |  3  4  |  |
+   +--+--+--+--+--+
+</pre>
+                        </div>
+
+                        <!-- Catatan Rasa -->
+                        <div class="bg-blue-50/50 border-l-4 border-blue-400 p-4 rounded-r-xl mb-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-comment-dots text-blue-400 mt-1 mr-3 text-lg"></i>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1 tracking-wider">Catatan Rasa Saya:</p>
+                                    <p class="text-sm text-slate-700 italic">"Kalau dengar ini, saya langsung kebayang suasana mendung atau liatin hujan di jendela. Galau, tapi enak dinikmati."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+                            <p class="text-xs font-bold text-blue-600 mb-1"><i class="fas fa-route mr-1"></i> Fungsi Real:</p>
+                            <p class="text-xs text-slate-600">Bikin baper. Dipakai buat kasih warna emosional atau kontras di tengah lagu yang tadinya senang.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-12">
+                    <button onclick="showPage('intro')" class="text-slate-500 hover:text-dark font-medium flex items-center transition hover:underline"><i class="fas fa-arrow-left mr-2"></i> Sebelumnya</button>
+                    <button onclick="showPage('variations')" class="bg-primary hover:bg-indigo-600 text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-1">Lanjut: Suspended <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= HALAMAN 3: SUSPENDED ================= -->
+        <section id="variations" class="page-section">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-10">
+                    <span class="bg-sky-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold mr-4 text-xl shadow-lg shadow-sky-500/30">3</span>
+                    <h2 class="text-3xl font-bold text-dark">Variasi: Suspended (Sus)</h2>
+                </div>
+                <p class="text-slate-600 mb-8 text-lg">
+                    "Sus" artinya digantung. Kita <b>membuang nada ke-3</b> (yang bikin rasa sedih/senang tadi) dan menggantinya dengan nada tetangga. Jadinya suaranya "ngambang".
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <!-- Sus4 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-teal-50 rounded-bl-full -mr-4 -mt-4"></div>
+                        <div class="flex justify-between items-center mb-4 relative z-10">
+                            <h3 class="text-2xl font-bold text-dark group-hover:text-teal-600 transition">Sus 4</h3>
+                            <span class="bg-teal-100 text-teal-700 text-xs font-bold px-3 py-1 rounded-full border border-teal-200">1 - 4 - 5</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-6">Rasanya tegang, kayak lagi "Menarik Napas". Pengen buru-buru dibuang napasnya.</p>
+                        <div class="bg-slate-900 p-5 rounded-2xl mb-6 shadow-inner text-center">
+<pre class="chord-diagram font-mono text-secondary text-sm overflow-x-auto inline-block text-left">
+   Csus4
+   x  3  3  0  1  1
+   +--+--+--+--+--+
+   |  |  |  |  1  1
+   +--+--+--+--+--+
+   |  |  |  |  |  |
+   +--+--+--+--+--+
+   |  3  4  |  |  |
+   +--+--+--+--+--+
+</pre>
+                        </div>
+                        
+                        <!-- Catatan Rasa -->
+                        <div class="bg-teal-50/50 border-l-4 border-teal-400 p-4 rounded-r-xl mb-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-comment-dots text-teal-400 mt-1 mr-3 text-lg"></i>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1 tracking-wider">Catatan Rasa Saya:</p>
+                                    <p class="text-sm text-slate-700 italic">"Rasanya kayak lagi 'Menarik Napas Panjang' dan ditahan. Dada terasa sesak, pengen buru-buru dihembuskan (balik ke Major)."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-teal-100 shadow-sm">
+                            <p class="text-xs font-bold text-teal-600 mb-2"><i class="fas fa-route mr-1"></i> Fungsi Real:</p>
+                            <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+                                <li>Numpang lewat sebelum balik ke chord asal (C &rarr; Csus4 &rarr; C).</li>
+                                <li><b>Ending Lagu:</b> Jembatan manis sebelum menutup lagu (C &rarr; Csus4 &rarr; C - Selesai).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Sus2 -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-sky-50 rounded-bl-full -mr-4 -mt-4"></div>
+                        <div class="flex justify-between items-center mb-4 relative z-10">
+                            <h3 class="text-2xl font-bold text-dark group-hover:text-sky-600 transition">Sus 2</h3>
+                            <span class="bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full border border-sky-200">1 - 2 - 5</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-6">Rasanya terbuka, modern, luas. Kayak lagi "Membuka Jendela" di pagi hari.</p>
+                        <div class="bg-slate-900 p-5 rounded-2xl mb-6 shadow-inner text-center">
+<pre class="chord-diagram font-mono text-secondary text-sm overflow-x-auto inline-block text-left">
+   Csus2
+   x  3  0  0  1  x
+   +--+--+--+--+--+
+   |  |  |  |  1  x
+   +--+--+--+--+--+
+   |  |  |  |  |  x
+   +--+--+--+--+--+
+   |  3  |  |  |  x
+   +--+--+--+--+--+
+</pre>
+                        </div>
+
+                        <!-- Catatan Rasa -->
+                        <div class="bg-sky-50/50 border-l-4 border-sky-400 p-4 rounded-r-xl mb-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-comment-dots text-sky-400 mt-1 mr-3 text-lg"></i>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1 tracking-wider">Catatan Rasa Saya:</p>
+                                    <p class="text-sm text-slate-700 italic">"Ini kebalikannya Sus4. Rasanya kayak 'Membuka Jendela' di pagi hari. Udara masuk, rasanya luas, segar, dan modern."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-sky-100 shadow-sm">
+                            <p class="text-xs font-bold text-sky-600 mb-2"><i class="fas fa-route mr-1"></i> Fungsi Real:</p>
+                            <p class="text-xs text-slate-600">Bikin chord Mayor jadi lebih modern dan gak kaku. Sering dipakai band pop masa kini.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-12">
+                    <button onclick="showPage('foundation')" class="text-slate-500 hover:text-dark font-medium flex items-center transition hover:underline"><i class="fas fa-arrow-left mr-2"></i> Sebelumnya</button>
+                    <button onclick="showPage('drama')" class="bg-primary hover:bg-indigo-600 text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-1">Lanjut: Dim & Aug <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= HALAMAN 4: DIM & AUG ================= -->
+        <section id="drama" class="page-section">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-10">
+                    <span class="bg-red-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold mr-4 text-xl shadow-lg shadow-red-500/30">4</span>
+                    <h2 class="text-3xl font-bold text-dark">Drama: Diminished & Augmented</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <!-- Diminished -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-red-50 rounded-bl-full -mr-4 -mt-4"></div>
+                        <div class="flex justify-between items-center mb-4 relative z-10">
+                            <h3 class="text-2xl font-bold text-dark group-hover:text-red-600 transition">Diminished</h3>
+                            <span class="bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full border border-red-200">1 - ♭3 - ♭5</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-6">Horor, Tegang. Ibarat "Polisi Tidur" yang bikin kaget.</p>
+                        <div class="bg-slate-900 p-5 rounded-2xl mb-6 shadow-inner text-center">
+<pre class="chord-diagram font-mono text-secondary text-sm overflow-x-auto inline-block text-left">
+   Cdim (Triad)
+   x  3  4  2  x  x
+   +--+--+--+--+--+
+   |  |  |  2  |  |
+   +--+--+--+--+--+
+   |  3  |  |  |  |
+   +--+--+--+--+--+
+   |  |  4  |  |  |
+   +--+--+--+--+--+
+</pre>
+                        </div>
+
+                        <!-- Catatan Rasa -->
+                        <div class="bg-red-50/50 border-l-4 border-red-400 p-4 rounded-r-xl mb-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-comment-dots text-red-400 mt-1 mr-3 text-lg"></i>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1 tracking-wider">Catatan Rasa Saya:</p>
+                                    <p class="text-sm text-slate-700 italic">"Jujur, ini chord yang mungkin di awal rasanya paling gak enak. Kayak lagi jalan mulus terus ngerem mendadak karena ada 'Polisi Tidur'. Bikin kaget dan gak nyaman! Tapi setelah diaplikasikan, ternyata justru bikin perpindahan nada jadi terdengar mewah dan nggak ngebosenin."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-red-100 shadow-sm">
+                            <p class="text-xs font-bold text-red-600 mb-2"><i class="fas fa-route mr-1"></i> Fungsi Real:</p>
+                            <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+                                <li><b>Ke Chord II (Dm):</b> Jembatan naik setengah nada (C &rarr; C#dim &rarr; Dm).</li>
+                                <li><b>Ke Chord VI (Am):</b> Jembatan dramatis ke minor (C &rarr; Bdim &rarr; E &rarr; Am). <i>*Tips: Tambahkan chord E biar makin dramatis.</i></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Augmented -->
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-100 relative overflow-hidden group hover:-translate-y-1 transition duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-purple-50 rounded-bl-full -mr-4 -mt-4"></div>
+                        <div class="flex justify-between items-center mb-4 relative z-10">
+                            <h3 class="text-2xl font-bold text-dark group-hover:text-purple-600 transition">Augmented</h3>
+                            <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full border border-purple-200">1 - 3 - ♯5</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-6">Misterius, Tegang Naik. Rasanya kayak film alien atau mimpi.</p>
+                        <div class="bg-slate-900 p-5 rounded-2xl mb-6 shadow-inner text-center">
+<pre class="chord-diagram font-mono text-secondary text-sm overflow-x-auto inline-block text-left">
+   Caug
+   x  3  2  1  1  0
+   +--+--+--+--+--+
+   |  |  |  1  1  |
+   +--+--+--+--+--+
+   |  |  2  |  |  |
+   +--+--+--+--+--+
+   |  3  |  |  |  |
+   +--+--+--+--+--+
+</pre>
+                        </div>
+
+                        <!-- Catatan Rasa -->
+                        <div class="bg-purple-50/50 border-l-4 border-purple-400 p-4 rounded-r-xl mb-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-comment-dots text-purple-400 mt-1 mr-3 text-lg"></i>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1 tracking-wider">Catatan Rasa Saya:</p>
+                                    <p class="text-sm text-slate-700 italic">"Ini suaranya 'Aneh'. Kayak suara UFO atau adegan film yang tiba-tiba bersambung. Bikin penasaran kelanjutannya."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-purple-100 shadow-sm">
+                            <p class="text-xs font-bold text-purple-600 mb-2"><i class="fas fa-route mr-1"></i> Fungsi Real:</p>
+                            <p class="text-xs text-slate-600">Mendorong kuat ke <b>Chord IV (F)</b>. Cocok dipakai pas mau masuk Reff biar makin greget (C &rarr; Caug &rarr; F).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-12">
+                    <button onclick="showPage('variations')" class="text-slate-500 hover:text-dark font-medium flex items-center transition hover:underline"><i class="fas fa-arrow-left mr-2"></i> Sebelumnya</button>
+                    <button onclick="showPage('luxury')" class="bg-primary hover:bg-indigo-600 text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-1">Lanjut: Chord 7 <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= HALAMAN 5: CHORD 7 ================= -->
+        <section id="luxury" class="page-section">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-10">
+                    <span class="bg-purple-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold mr-4 text-xl shadow-lg shadow-purple-600/30">5</span>
+                    <h2 class="text-3xl font-bold text-dark">Mewah: Chord 7</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Major 7 -->
+                    <div class="bg-white p-5 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-1 transition duration-300">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold mb-1 text-dark">Major 7</h3>
+                            <span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-1 rounded font-mono">1 - 3 - 5 - 7</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Romantis, Jazz, Ala Kafe Senja.</p>
+                        <div class="bg-slate-900 p-4 rounded-xl mb-4 shadow-inner">
+<pre class="chord-diagram font-mono text-secondary text-xs overflow-x-auto">
+   Cmaj7
+   x  3  2  0  0  0
+   +--+--+--+--+--+
+   |  |  |  |  0  |
+   +--+--+--+--+--+
+   |  |  2  |  |  |
+   +--+--+--+--+--+
+   |  3  |  |  |  |
+   +--+--+--+--+--+
+</pre>
+                        </div>
+                        <!-- Catatan Rasa -->
+                        <div class="bg-amber-50 p-3 rounded-lg border border-amber-100 mb-3">
+                            <p class="text-xs text-slate-700 italic"><i class="fas fa-comment-dots text-amber-500 mr-1"></i> "Vibes-nya 'Mahal'. Kayak lagi duduk di kafe mahal sambil lihat hujan. Galau tapi elit."</p>
+                        </div>
+                        <div class="p-2 border-t border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-500">Fungsi Real:</p>
+                            <p class="text-[10px] text-slate-700">Pemanis buat ending lagu atau lagu santai.</p>
+                        </div>
+                    </div>
+
+                    <!-- Dominant 7 -->
+                    <div class="bg-white p-5 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-1 transition duration-300">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold mb-1 text-dark">Dominant 7</h3>
+                            <span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-1 rounded font-mono">1 - 3 - 5 - ♭7</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Bluesy, Punya "Magnet".</p>
+                        <div class="bg-slate-900 p-4 rounded-xl mb-4 shadow-inner">
+<pre class="chord-diagram font-mono text-secondary text-xs overflow-x-auto">
+   C7
+   x  3  2  3  1  0
+   +--+--+--+--+--+
+   |  |  |  |  1  |
+   +--+--+--+--+--+
+   |  |  2  |  |  |
+   +--+--+--+--+--+
+   |  3  |  4  |  |
+   +--+--+--+--+--+
+</pre>
+                        </div>
+                        <!-- Catatan Rasa -->
+                        <div class="bg-red-50 p-3 rounded-lg border border-red-100 mb-3">
+                            <p class="text-xs text-slate-700 italic"><i class="fas fa-comment-dots text-red-500 mr-1"></i> "Chord ini kayak punya magnet. Kalau saya main C7, kuping saya kayak dipaksa teriak 'Pindah ke F woy!'."</p>
+                        </div>
+                        <div class="p-2 border-t border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-500">Fungsi Real:</p>
+                            <p class="text-[10px] text-slate-700">Menarik paksa telinga ke <b>Chord IV (F)</b>. <br><i>*Tips: Coba selipkan Gm7 sebelumnya (Gm7 &rarr; C7 &rarr; F).</i></p>
+                        </div>
+                    </div>
+
+                    <!-- Minor 7 -->
+                    <div class="bg-white p-5 rounded-3xl shadow-lg border border-slate-100 hover:-translate-y-1 transition duration-300">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold mb-1 text-dark">Minor 7</h3>
+                            <span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-1 rounded font-mono">1 - ♭3 - 5 - ♭7</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">Cool, Lembut, Modern.</p>
+                        <div class="bg-slate-900 p-4 rounded-xl mb-4 shadow-inner">
+<pre class="chord-diagram font-mono text-secondary text-xs overflow-x-auto">
+   Cm7 (Barre)
+   x  1  3  1  2  1
+   +--+--+--+--+--+
+   |  1  |  1  |  1
+   +--+--+--+--+--+
+   |  |  |  |  2  |
+   +--+--+--+--+--+
+   |  |  3  |  |  |
+   +--+--+--+--+--+
+</pre>
+                        </div>
+                        <!-- Catatan Rasa -->
+                        <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 mb-3">
+                            <p class="text-xs text-slate-700 italic"><i class="fas fa-comment-dots text-indigo-500 mr-1"></i> "Ini versi 'Ganteng'-nya minor. Sedih tapi gak cengeng. Lebih cool dan dewasa."</p>
+                        </div>
+                        <div class="p-2 border-t border-slate-100">
+                            <p class="text-[10px] font-bold text-slate-500">Fungsi Real:</p>
+                            <p class="text-[10px] text-slate-700">Pengganti chord Minor biasa biar kedengaran lebih halus & "mahal".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-12">
+                    <button onclick="showPage('drama')" class="text-slate-500 hover:text-dark font-medium flex items-center transition hover:underline"><i class="fas fa-arrow-left mr-2"></i> Sebelumnya</button>
+                    <button onclick="showPage('summary')" class="bg-primary hover:bg-indigo-600 text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/30 transition transform hover:-translate-y-1">Lanjut: Rangkuman Akhir <i class="fas fa-check ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= HALAMAN 6: SUMMARY & CHEAT SHEET ================= -->
+        <section id="summary" class="page-section">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Rangkuman Akhir</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto">Selamat! Kamu sudah belajar rahasia di balik chord gitar. Tabel ini adalah "Senjata Pamungkas" mu.</p>
+                </div>
+
+                <div class="bg-white border-l-4 border-primary p-6 md:p-8 rounded-2xl mb-10 shadow-lg relative overflow-hidden">
+                    <div class="absolute right-0 top-0 opacity-5 text-9xl -mt-4 -mr-4 text-primary"><i class="fas fa-star"></i></div>
+                    <h3 class="text-xl font-bold text-dark flex items-center mb-4"><i class="fas fa-star text-yellow-500 mr-3 text-2xl"></i> Golden Rule (Aturan Emas):</h3>
+                    <p class="text-slate-700 leading-relaxed text-lg">
+                        <b>"Intinya: Jika kamu memencet nada-nada yang sesuai rumus di fret manapun, maka akan SELALU membentuk chord tersebut."</b><br>
+                        <span class="text-base text-slate-500 block mt-2">Jadi jangan terpaku sama satu bentuk jari saja. Selama rumusnya benar (misal 1-3-5 untuk Mayor), itu adalah chord Mayor, tidak peduli di mana letaknya di stang gitar.</span>
+                    </p>
+                </div>
+
+                <!-- Tabel Rumus (Hanya Rumus) -->
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden mb-12">
+                    <div class="p-6 bg-slate-900 border-b border-slate-700 font-bold text-white text-lg">1. Rumus Pembentuk Chord (Universal)</div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm md:text-base">
+                            <thead class="bg-slate-50 text-slate-500 uppercase text-xs font-bold tracking-wider">
+                                <tr>
+                                    <th class="p-4">Jenis</th>
+                                    <th class="p-4">Rumus</th>
+                                    <th class="p-4">Rasa / Karakter</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-amber-50 transition"><td class="p-4 font-bold text-amber-600">Mayor</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - 3 - 5</td><td class="p-4">Bahagia</td></tr>
+                                <tr class="hover:bg-blue-50 transition"><td class="p-4 font-bold text-blue-600">Minor</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - ♭3 - 5</td><td class="p-4">Sedih</td></tr>
+                                <tr class="hover:bg-teal-50 transition"><td class="p-4 font-bold text-teal-600">Sus 4</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - 4 - 5</td><td class="p-4">Tegang</td></tr>
+                                <tr class="hover:bg-sky-50 transition"><td class="p-4 font-bold text-sky-600">Sus 2</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - 2 - 5</td><td class="p-4">Terbuka</td></tr>
+                                <tr class="hover:bg-red-50 transition"><td class="p-4 font-bold text-red-600">Diminished</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - ♭3 - ♭5</td><td class="p-4">Horor</td></tr>
+                                <tr class="hover:bg-purple-50 transition"><td class="p-4 font-bold text-purple-600">Augmented</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - 3 - ♯5</td><td class="p-4">Misterius</td></tr>
+                                <tr class="hover:bg-amber-50 transition"><td class="p-4 font-bold text-amber-700">Major 7</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - 3 - 5 - 7</td><td class="p-4">Romantis/Jazz</td></tr>
+                                <tr class="hover:bg-red-50 transition"><td class="p-4 font-bold text-red-600">Dominant 7</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - 3 - 5 - ♭7</td><td class="p-4">Bluesy/Penarik</td></tr>
+                                <tr class="hover:bg-indigo-50 transition"><td class="p-4 font-bold text-indigo-600">Minor 7</td><td class="p-4 font-mono font-bold bg-slate-50 rounded-lg inline-block my-1 mx-2">1 - ♭3 - 5 - ♭7</td><td class="p-4">Cool/Lembut</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-12">
+                    <button onclick="showPage('luxury')" class="text-slate-500 hover:text-dark font-medium flex items-center transition hover:underline"><i class="fas fa-arrow-left mr-2"></i> Sebelumnya</button>
+                    <button onclick="showPage('family')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-indigo-600/30 transition transform hover:-translate-y-1">Bonus: Family Chord <i class="fas fa-gift ml-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= HALAMAN 7 (BONUS): FAMILY CHORD ================= -->
+        <section id="family" class="page-section">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center mb-10">
+                    <span class="bg-indigo-600 text-white px-4 py-1.5 rounded-full font-bold mr-4 text-sm uppercase tracking-wide shadow-md">Bonus</span>
+                    <h2 class="text-3xl font-bold text-dark">Keluarga Chord (Family Chord)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Penjelasan -->
+                    <div class="lg:col-span-1 bg-white p-8 rounded-3xl shadow-lg border border-slate-100">
+                        <h3 class="text-xl font-bold text-dark mb-4">Apa itu Family Chord?</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                            Bayangkan "Keluarga" atau "Satu Geng". Kalau Bapaknya bernama <b>C</b>, maka anak-anaknya pasti punya nama belakang yang cocok sama C. 
+                            Chord-chord inilah yang 99% bakal muncul kalau kamu main lagu di kunci tersebut.
+                        </p>
+                        
+                        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-5 rounded-r-2xl mb-4">
+                            <h4 class="font-bold text-indigo-900 mb-3 text-sm flex items-center"><i class="fas fa-brain mr-2"></i> Pola Pengingat:</h4>
+                            <p class="text-sm text-indigo-700 font-mono font-bold mb-3 bg-white p-2 rounded inline-block border border-indigo-100">
+                                "Besar - Kecil - Kecil - Besar - Besar - Kecil - Dim"
+                            </p>
+                            <ul class="text-xs text-slate-600 space-y-1.5 font-medium">
+                                <li><span class="w-2 h-2 bg-indigo-500 inline-block rounded-full mr-1"></span> <b>I, IV, V</b> = Pasti Mayor (Besar)</li>
+                                <li><span class="w-2 h-2 bg-indigo-300 inline-block rounded-full mr-1"></span> <b>ii, iii, vi</b> = Pasti Minor (Kecil)</li>
+                                <li><span class="w-2 h-2 bg-slate-400 inline-block rounded-full mr-1"></span> <b>vii</b> = Pasti Diminished</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Family -->
+                    <div class="lg:col-span-2 bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden flex flex-col">
+                        <div class="p-5 bg-slate-800 border-b border-slate-700 font-bold text-white flex justify-between items-center">
+                            <span class="text-lg">Tabel "Teman Nongkrong"</span>
+                            <span class="text-xs font-normal text-slate-400 bg-slate-700 px-3 py-1 rounded-full border border-slate-600">Contekan Wajib</span>
+                        </div>
+                        
+                        <!-- Penjelasan Pola Jarak -->
+                        <div class="p-3 bg-slate-100 text-xs text-slate-600 border-b border-slate-200 text-center font-mono font-medium">
+                            Jarak Interval: 1 - 1 - ½ - 1 - 1 - 1 - ½
+                        </div>
+
+                        <div class="overflow-x-auto flex-grow">
+                            <table class="w-full text-left text-sm text-center">
+                                <thead class="bg-slate-200 text-slate-700 uppercase text-xs font-bold">
+                                    <tr>
+                                        <th class="p-4 border-r border-slate-300 bg-slate-300/50">I (Key)</th>
+                                        <th class="p-4">ii (m)</th>
+                                        <th class="p-4">iii (m)</th>
+                                        <th class="p-4">IV (Maj)</th>
+                                        <th class="p-4">V (Maj)</th>
+                                        <th class="p-4">vi (m)</th>
+                                        <th class="p-4">vii (dim)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-mono font-bold text-slate-700 text-base">
+                                    <tr class="hover:bg-indigo-50 bg-indigo-50/30 transition"><td class="p-4 text-primary text-xl border-r border-indigo-100 font-black bg-indigo-50/50">C</td><td>Dm</td><td>Em</td><td>F</td><td>G</td><td>Am</td><td>Bdim</td></tr>
+                                    <tr class="hover:bg-slate-50 transition"><td class="p-4 text-xl border-r border-slate-100 font-black bg-slate-50/50">G</td><td>Am</td><td>Bm</td><td>C</td><td>D</td><td>Em</td><td>F#dim</td></tr>
+                                    <tr class="hover:bg-slate-50 transition"><td class="p-4 text-xl border-r border-slate-100 font-black bg-slate-50/50">D</td><td>Em</td><td>F#m</td><td>G</td><td>A</td><td>Bm</td><td>C#dim</td></tr>
+                                    <tr class="hover:bg-slate-50 transition"><td class="p-4 text-xl border-r border-slate-100 font-black bg-slate-50/50">A</td><td>Bm</td><td>C#m</td><td>D</td><td>E</td><td>F#m</td><td>G#dim</td></tr>
+                                    <tr class="hover:bg-slate-50 transition"><td class="p-4 text-xl border-r border-slate-100 font-black bg-slate-50/50">E</td><td>F#m</td><td>G#m</td><td>A</td><td>B</td><td>C#m</td><td>D#dim</td></tr>
+                                    <tr class="hover:bg-slate-50 transition"><td class="p-4 text-xl border-r border-slate-100 font-black bg-slate-50/50">B</td><td>C#m</td><td>D#m</td><td>E</td><td>F#</td><td>G#m</td><td>A#dim</td></tr>
+                                    <tr class="hover:bg-slate-50 transition"><td class="p-4 text-xl border-r border-slate-100 font-black bg-slate-50/50">F</td><td>Gm</td><td>Am</td><td>Bb</td><td>C</td><td>Dm</td><td>Edim</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-16">
+                    <p class="text-slate-500 mb-6">Mau ulang lagi dari awal?</p>
+                    <button onclick="showPage('home')" class="inline-flex items-center text-primary font-bold hover:underline transition">
+                        <i class="fas fa-home mr-2"></i> Kembali ke Halaman Utama
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-white border-t border-slate-100 py-8 text-center text-slate-500 mt-auto">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="font-medium text-slate-700 mb-1">&copy; 2026 Catatan Gitar Si Otodidak (Surya dan Gemini)</p>
+            <p class="text-sm">Dibagikan untuk kalian yang baru belajar gitar.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Tampilkan section yang dipilih
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                // Scroll ke atas halaman setiap kali pindah
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
